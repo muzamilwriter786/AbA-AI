@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbA Ai - Your AI Assistant</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#1c1411;
+  color:#f5e9df;
+  height:100vh;
+  display:flex;
+}
+.sidebar{
+  width:260px;
+  background:#120d0b;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+}
+.logo{
+  font-size:27px;
+  font-weight:bold;
+  color:#d6a36a;
+  margin-bottom:30px;
+}
+.new-chat{
+  background:#3e2723;
+  border:1px solid #805b43;
+  color:#fff;
+  padding:13px;
+  border-radius:10px;
+  cursor:pointer;
+}
+.sidebar p{margin-top:25px;color:#b99d89}
+.main{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:25px;
+  position:relative;
+}
+.top{
+  width:100%;
+  text-align:right;
+  color:#d6a36a;
+}
+.welcome{
+  margin:auto;
+  text-align:center;
+}
+.welcome h1{
+  font-size:42px;
+  color:#d6a36a;
+  margin-bottom:15px;
+}
+.welcome p{color:#c6afa0}
+.chat-box{
+  width:min(750px,100%);
+  display:flex;
+  gap:10px;
+  margin-bottom:20px;
+}
+.chat-box input{
+  flex:1;
+  padding:17px;
+  border-radius:15px;
+  border:1px solid #76513c;
+  background:#30211b;
+  color:white;
+  outline:none;
+}
+.chat-box button{
+  padding:0 22px;
+  border:0;
+  border-radius:12px;
+  background:#9b6846;
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+}
+.messages{
+  width:min(750px,100%);
+  flex:1;
+  overflow:auto;
+  padding:20px 0;
+}
+.message{
+  background:#30211b;
+  padding:14px;
+  border-radius:12px;
+  margin:10px 0;
+  line-height:1.6;
+}
+@media(max-width:650px){
+  .sidebar{width:75px;padding:12px}
+  .sidebar .logo{font-size:17px}
+  .sidebar p{display:none}
+  .new-chat{font-size:0}
+  .new-chat:after{content:"+";font-size:22px}
+  .welcome h1{font-size:30px}
+}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo">AbA Ai</div>
+  <button class="new-chat" onclick="newChat()">+ New Chat</button>
+  <p>Your AI Assistant</p>
+</aside>
+
+<main class="main">
+  <div class="top">AbA Ai</div>
+  <section class="welcome" id="welcome">
+    <h1>Hello, Welcome!</h1>
+    <p>What can I help you with today?</p>
+  </section>
+  <div class="messages" id="messages"></div>
+  <div class="chat-box">
+    <input id="prompt" placeholder="Message AbA Ai..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</main>
+
+<script>
+function sendMessage(){
+  const input=document.getElementById("prompt");
+  const value=input.value.trim();
+  if(!value)return;
+
+  document.getElementById("welcome").style.display="none";
+  const messages=document.getElementById("messages");
+  const msg=document.createElement("div");
+  msg.className="message";
+  msg.textContent="You: "+value;
+  messages.appendChild(msg);
+  input.value="";
+  messages.scrollTop=messages.scrollHeight;
+}
+function newChat(){
+  document.getElementById("messages").innerHTML="";
+  document.getElementById("welcome").style.display="block";
+}
+document.getElementById("prompt").addEventListener("keydown",e=>{
+  if(e.key==="Enter")sendMessage();
+});
+</script>
+</body>
+</html>
