@@ -128,16 +128,18 @@ body{
 
 <script>
 
-async function sendMessage(){
+async function sendMessage() {
   const input = document.getElementById("prompt");
   const messages = document.getElementById("messages");
   const welcome = document.getElementById("welcome");
+  const sendButton = document.querySelector(".chat-box button");
 
   const value = input.value.trim();
   if (!value) return;
 
   welcome.style.display = "none";
   input.value = "";
+  sendButton.disabled = true;
 
   const userMsg = document.createElement("div");
   userMsg.className = "message";
@@ -148,9 +150,6 @@ async function sendMessage(){
   aiMsg.className = "message";
   aiMsg.textContent = "AbA Ai: Thinking...";
   messages.appendChild(aiMsg);
-
-  const sendButton = document.querySelector(".chat-box button");
-  sendButton.disabled = true;
 
   try {
     const response = await fetch(
@@ -173,11 +172,13 @@ async function sendMessage(){
     aiMsg.textContent = "AbA Ai: " + data.answer;
 
   } catch (error) {
-    aiMsg.textContent = "AbA Ai: " + error.message;
+    aiMsg.textContent =
+      "AbA Ai: Connection problem. Please try again. (" +
+      error.message + ")";
+  } finally {
+    sendButton.disabled = false;
+    messages.scrollTop = messages.scrollHeight;
   }
-
-  sendButton.disabled = false;
-  messages.scrollTop = messages.scrollHeight;
 }
 
 function newChat(){
